@@ -13,6 +13,10 @@ export const mockActions = [
     officialVote: "Yes",
     verified: true,
     sources: ["congress.gov", "opensecrets.org"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/senate-bill/1247",
+      "opensecrets.org": "https://www.opensecrets.org/industries/indus?ind=E",
+    },
   },
   {
     id: "act-002",
@@ -28,6 +32,7 @@ export const mockActions = [
     officialVote: null,
     verified: true,
     sources: ["official website"],
+    sourceUrls: {},
   },
   {
     id: "act-003",
@@ -43,6 +48,9 @@ export const mockActions = [
     officialVote: "Yes",
     verified: true,
     sources: ["congress.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/house-bill/3891",
+    },
   },
   {
     id: "act-004",
@@ -58,6 +66,10 @@ export const mockActions = [
     officialVote: "Yes",
     verified: true,
     sources: ["congress.gov", "cbo.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/house-bill/4102",
+      "cbo.gov": "https://www.cbo.gov/topics/taxes",
+    },
   },
   {
     id: "act-005",
@@ -73,6 +85,9 @@ export const mockActions = [
     officialVote: "Yes",
     verified: true,
     sources: ["congress.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/senate-bill/892",
+    },
   },
   {
     id: "act-006",
@@ -88,6 +103,9 @@ export const mockActions = [
     officialVote: null,
     verified: true,
     sources: ["c-span.org"],
+    sourceUrls: {
+      "c-span.org": "https://www.c-span.org/congress/committees/",
+    },
   },
   {
     id: "act-007",
@@ -103,6 +121,9 @@ export const mockActions = [
     officialVote: null,
     verified: true,
     sources: ["congress.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/senate-bill/1583",
+    },
   },
   {
     id: "act-008",
@@ -118,6 +139,9 @@ export const mockActions = [
     officialVote: "Yes",
     verified: true,
     sources: ["congress.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/house-bill/2744",
+    },
   },
   {
     id: "act-009",
@@ -133,8 +157,21 @@ export const mockActions = [
     officialVote: "Yes",
     verified: true,
     sources: ["congress.gov", "va.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/senate-bill/1102",
+      "va.gov": "https://www.va.gov/health-care/mental-health/",
+    },
   },
 ];
+
+export const getBillUrl = (billNumber) => {
+  if (!billNumber) return null
+  const senate = billNumber.match(/^S\.\s*(\d+)/)
+  const house = billNumber.match(/^H\.R\.\s*(\d+)/)
+  if (senate) return `https://www.congress.gov/bill/119th-congress/senate-bill/${senate[1]}`
+  if (house) return `https://www.congress.gov/bill/119th-congress/house-bill/${house[1]}`
+  return null
+}
 
 export const getActionsByIds = (ids) => {
   return mockActions.filter((a) => ids.includes(a.id)).sort((a, b) => new Date(b.date) - new Date(a.date));

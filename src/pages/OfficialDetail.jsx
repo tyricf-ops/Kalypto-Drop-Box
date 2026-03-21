@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { mockOfficials, getPartyLabel, getPartyTagClass, getPartyColor } from '../data/mockOfficials'
-import { getActionsByIds, getActionTypeLabel } from '../data/mockActions'
+import { getActionsByIds, getActionTypeLabel, getBillUrl } from '../data/mockActions'
 import './OfficialDetail.css'
 
 export default function OfficialDetail({ userProfile }) {
@@ -74,6 +74,24 @@ export default function OfficialDetail({ userProfile }) {
               <span className="label">
                 Committees: {official.committees.join(', ')}
               </span>
+              <div className="detail-profile-links">
+                <a
+                  href={official.congressSearchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label profile-link"
+                >
+                  Congress.gov &#8599;
+                </a>
+                <a
+                  href={official.opensecreetsSearchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label profile-link"
+                >
+                  OpenSecrets &#8599;
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -135,7 +153,18 @@ export default function OfficialDetail({ userProfile }) {
               {official.topDonors.map((donor, i) => (
                 <div key={i} className="donor-row">
                   <div className="donor-info">
-                    <span style={{ fontSize: '0.85rem', fontWeight: 500 }}>{donor.name}</span>
+                    {donor.opensecreetsUrl ? (
+                      <a
+                        href={donor.opensecreetsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="donor-link"
+                      >
+                        {donor.name} &#8599;
+                      </a>
+                    ) : (
+                      <span style={{ fontSize: '0.85rem', fontWeight: 500 }}>{donor.name}</span>
+                    )}
                     <span className="label">{donor.industry}</span>
                   </div>
                   <span className="font-mono" style={{ fontSize: '0.82rem' }}>
@@ -177,9 +206,24 @@ export default function OfficialDetail({ userProfile }) {
                     </div>
                   </div>
                   {action.billNumber && (
-                    <span className="font-mono text-mid" style={{ fontSize: '0.72rem' }}>
-                      {action.billNumber}
-                    </span>
+                    (() => {
+                      const billUrl = getBillUrl(action.billNumber)
+                      return billUrl ? (
+                        <a
+                          href={billUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono bill-link"
+                          style={{ fontSize: '0.72rem' }}
+                        >
+                          {action.billNumber} &#8599;
+                        </a>
+                      ) : (
+                        <span className="font-mono text-mid" style={{ fontSize: '0.72rem' }}>
+                          {action.billNumber}
+                        </span>
+                      )
+                    })()
                   )}
                   <h4 style={{ margin: '0.5rem 0 0.25rem' }}>{action.title}</h4>
                   <p style={{ fontSize: '0.9rem', color: 'var(--mid)', lineHeight: 1.6 }}>
@@ -199,9 +243,22 @@ export default function OfficialDetail({ userProfile }) {
                   )}
                   <div className="timeline-sources">
                     <span className="label">Sources:</span>
-                    {action.sources.map((s, i) => (
-                      <span key={i} className="label text-gold">{s}</span>
-                    ))}
+                    {action.sources.map((s, i) => {
+                      const url = action.sourceUrls?.[s]
+                      return url ? (
+                        <a
+                          key={i}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="label text-gold source-link"
+                        >
+                          {s} &#8599;
+                        </a>
+                      ) : (
+                        <span key={i} className="label text-gold">{s}</span>
+                      )
+                    })}
                   </div>
                 </div>
               </div>

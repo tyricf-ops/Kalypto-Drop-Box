@@ -2,6 +2,15 @@
   padding: var(--space-xl) 0 var(--space-3xl);
 }
 
+.source-link {
+  color: var(--gold) !important;
+  text-decoration: none;
+}
+
+.source-link:hover {
+  text-decoration: underline;
+}
+
 /* Stats */
 .acc-stats {
   display: flex;

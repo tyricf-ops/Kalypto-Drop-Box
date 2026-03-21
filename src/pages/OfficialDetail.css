@@ -200,6 +200,54 @@
   margin-top: 0.5rem;
 }
 
+.source-link {
+  color: var(--gold) !important;
+  text-decoration: none;
+}
+
+.source-link:hover {
+  text-decoration: underline;
+}
+
+.bill-link {
+  color: var(--mid);
+  text-decoration: none;
+  font-family: var(--font-mono);
+}
+
+.bill-link:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.donor-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.donor-link:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.detail-profile-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.profile-link {
+  color: var(--gold) !important;
+  text-decoration: none;
+  font-size: 0.7rem;
+}
+
+.profile-link:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 900px) {
   .detail-scores {
     grid-template-columns: 1fr;

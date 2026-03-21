@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { mockOfficials, getPartyLabel, getPartyTagClass } from '../data/mockOfficials'
+import { mockActions } from '../data/mockActions'
 import './Accountability.css'
 
 const verificationStatuses = [
@@ -11,6 +12,9 @@ const verificationStatuses = [
     lastUpdated: "2026-03-08",
     evidence: "Issued public statement supporting expanded Medicare negotiation; no bill introduced yet.",
     sources: ["official website", "opensecrets.org"],
+    sourceUrls: {
+      "opensecrets.org": "https://www.opensecrets.org/search?q=Maria+Chen&type=P",
+    },
   },
   {
     officialId: "sen-001",
@@ -19,6 +23,9 @@ const verificationStatuses = [
     lastUpdated: "2026-03-12",
     evidence: "Voted YES on Clean Energy Infrastructure Act (S. 1247), a partial but significant step toward this commitment.",
     sources: ["congress.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/senate-bill/1247",
+    },
   },
   {
     officialId: "rep-001",
@@ -27,6 +34,10 @@ const verificationStatuses = [
     lastUpdated: "2026-03-10",
     evidence: "Voted YES on Tax Relief Extension Act which maintained current brackets. No votes cast raising taxes on this income group.",
     sources: ["congress.gov", "cbo.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/house-bill/4102",
+      "cbo.gov": "https://www.cbo.gov/topics/taxes",
+    },
   },
   {
     officialId: "rep-001",
@@ -35,6 +46,9 @@ const verificationStatuses = [
     lastUpdated: "2026-03-15",
     evidence: "Voted YES on $8.2B supplemental border security funding. Timeline commitment still within window.",
     sources: ["congress.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/house-bill/3891",
+    },
   },
   {
     officialId: "sen-002",
@@ -43,6 +57,9 @@ const verificationStatuses = [
     lastUpdated: "2026-03-01",
     evidence: "Introduced Student Debt Relief Expansion Act (S. 1583) which expands IDR but does not include blanket cancellation.",
     sources: ["congress.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/senate-bill/1583",
+    },
   },
   {
     officialId: "sen-002",
@@ -51,6 +68,9 @@ const verificationStatuses = [
     lastUpdated: "2026-03-14",
     evidence: "Only 3 missed votes out of 198 total (98.5% attendance). Among highest in the Senate.",
     sources: ["congress.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/members",
+    },
   },
   {
     officialId: "rep-002",
@@ -59,6 +79,9 @@ const verificationStatuses = [
     lastUpdated: "2026-02-20",
     evidence: "Voted YES on Second Amendment Preservation Act (H.R. 2744) prohibiting new federal firearms regulations without Congress.",
     sources: ["congress.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/house-bill/2744",
+    },
   },
   {
     officialId: "sen-003",
@@ -67,6 +90,9 @@ const verificationStatuses = [
     lastUpdated: "2026-03-05",
     evidence: "Voted YES on Digital Privacy Protection Act (S. 892), which passed with strong bipartisan support 67-33.",
     sources: ["congress.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/senate-bill/892",
+    },
   },
   {
     officialId: "sen-003",
@@ -75,6 +101,10 @@ const verificationStatuses = [
     lastUpdated: "2026-03-14",
     evidence: "Voted YES on Veterans Mental Health Access Act (S. 1102) adding 2,000 mental health counselors. Passed 89-11.",
     sources: ["congress.gov", "va.gov"],
+    sourceUrls: {
+      "congress.gov": "https://www.congress.gov/bill/119th-congress/senate-bill/1102",
+      "va.gov": "https://www.va.gov/health-care/mental-health/",
+    },
   },
 ]
 
@@ -230,9 +260,22 @@ export default function Accountability() {
                 <div className="promise-footer">
                   <span className="label">Updated {formatDate(item.lastUpdated)}</span>
                   <div className="promise-sources">
-                    {item.sources.map((s, j) => (
-                      <span key={j} className="label text-gold">{s}</span>
-                    ))}
+                    {item.sources.map((s, j) => {
+                      const url = item.sourceUrls?.[s]
+                      return url ? (
+                        <a
+                          key={j}
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="label text-gold source-link"
+                        >
+                          {s} &#8599;
+                        </a>
+                      ) : (
+                        <span key={j} className="label text-gold">{s}</span>
+                      )
+                    })}
                   </div>
                 </div>
               </div>
