@@ -151,7 +151,7 @@
 
 .official-card:hover {
   border-color: var(--gold);
-  box-shadow: 0 2px 16px rgba(201, 168, 76, 0.1);
+  box-shadow: 0 2px 16px rgba(45, 122, 79, 0.1);
 }
 
 .official-top {

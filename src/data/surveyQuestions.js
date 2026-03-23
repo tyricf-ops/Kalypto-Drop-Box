@@ -71,4 +71,40 @@ export const surveyQuestions = [
       { id: "fp-4", label: "Diplomacy & international alliances", tags: ["foreign", "diplomacy", "nato"] },
     ],
   },
+  {
+    id: 7,
+    category: "Criminal Justice",
+    icon: "🏛️",
+    question: "Where should criminal justice reform focus?",
+    options: [
+      { id: "cj-1", label: "Police accountability & oversight", tags: ["criminal-justice", "police", "accountability"] },
+      { id: "cj-2", label: "Mandatory minimums & sentencing reform", tags: ["criminal-justice", "sentencing", "prison-reform"] },
+      { id: "cj-3", label: "Rehabilitation & reentry programs", tags: ["criminal-justice", "rehabilitation", "reentry"] },
+      { id: "cj-4", label: "Victim rights & public safety funding", tags: ["criminal-justice", "public-safety", "victims"] },
+    ],
+  },
+  {
+    id: 8,
+    category: "Technology & AI",
+    icon: "💻",
+    question: "What's your top concern about technology policy?",
+    options: [
+      { id: "tech-1", label: "AI regulation & safety standards", tags: ["technology", "ai", "regulation"] },
+      { id: "tech-2", label: "Big Tech monopolies & antitrust", tags: ["technology", "antitrust", "big-tech"] },
+      { id: "tech-3", label: "Data privacy & digital rights", tags: ["technology", "privacy", "data"] },
+      { id: "tech-4", label: "Cybersecurity & critical infrastructure", tags: ["technology", "cybersecurity", "infrastructure"] },
+    ],
+  },
+  {
+    id: 9,
+    category: "Social Equity",
+    icon: "🤝",
+    question: "Which social equity issue is most urgent?",
+    options: [
+      { id: "se-1", label: "Racial equity & civil rights enforcement", tags: ["equity", "race", "civil-rights"] },
+      { id: "se-2", label: "Gender pay gap & workplace protections", tags: ["equity", "gender", "labor"] },
+      { id: "se-3", label: "LGBTQ+ rights & anti-discrimination", tags: ["equity", "lgbtq", "discrimination"] },
+      { id: "se-4", label: "Disability access & inclusion", tags: ["equity", "disability", "accessibility"] },
+    ],
+  },
 ];
